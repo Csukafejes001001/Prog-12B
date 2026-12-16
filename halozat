@@ -14,13 +14,13 @@ for i in range(eszkozszam):
     eszkozok.append([eszkoznev, hosztcim, hasznalati_ido])
 
 print(eszkozok)
-
+'''
 #2. feladat
 for i in range(len(eszkozok)):
     print(eszkozok[i][0], end=" -> ")
     print("192.168.1", eszkozok[i][1], sep=".", end=" ")
     print("(", eszkozok[i][2], " hónap)", sep="")
-'''
+
     
 #3. feladat
 max = eszkozok[0][2]

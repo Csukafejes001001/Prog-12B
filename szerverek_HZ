@@ -1,0 +1,32 @@
+eszkozok = []
+
+
+#1. feladat
+szerver_szam = int(input("Add meg hány szerver van: "))
+for i in range(szerver_szam):
+    szerver_nev = input("Add meg a szerver nevét: ")
+    szerver_valaszido = int(input("Add meg a szerver válaszidejét ezredmásodpercben: "))
+    eszkozok.append([szerver_nev, szerver_valaszido])
+    
+print(eszkozok)
+
+#2. feladat
+
+
+
+
+#3. feladat
+min = eszkozok[0][1]
+mini = 0
+
+for i in range(len(eszkozok)):
+    if min > eszkozok[i][1]:
+        min = eszkozok[i][1]
+        mini = i
+
+print("Leglassabb szerver: ", eszkozok[mini][0])
+
+#4. feladat
+db = 0
+for i in range(len(eszkozok)):
+    if eszkozok[i][1] 
