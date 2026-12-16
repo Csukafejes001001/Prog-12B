@@ -1,0 +1,33 @@
+eszkozok = [
+    ['router', 192, 12],
+    ['switch', 199, 10],
+]
+
+'''
+#1. feladat
+eszkozszam = int(input("Add meg az eszköz számot: "))
+
+for i in range(eszkozszam):
+    eszkoznev = input("Add meg az eszközök nevét: ")
+    hosztcim = int(input("Add meg a hosztcímet: "))
+    hasznalati_ido = int(input("Add meg a használati időt: "))
+    eszkozok.append([eszkoznev, hosztcim, hasznalati_ido])
+
+print(eszkozok)
+
+#2. feladat
+for i in range(len(eszkozok)):
+    print(eszkozok[i][0], end=" -> ")
+    print("192.168.1", eszkozok[i][1], sep=".", end=" ")
+    print("(", eszkozok[i][2], " hónap)", sep="")
+'''
+    
+#3. feladat
+max = eszkozok[0][2]
+maxi = 0
+for i in range(1, len(eszkozok)):
+    if max < eszkozok[i][2]:
+        max = eszkozok[i][2]
+        maxi = i
+        
+print("Legrégebbi eszköz:", eszkozok[maxi][0])
