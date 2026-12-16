@@ -1,7 +1,10 @@
+#IMPORT
 import subprocess
 
 from colorama import Fore
 
+
+#GLOBÁLIS VÁLTOZÓK
 menu_elemek = [[11, "Coca Cola", 750],
                [12, "Fanta", 750],
                [13, "Pipisi", 650],
@@ -10,6 +13,10 @@ menu_elemek = [[11, "Coca Cola", 750],
                [33, "Mars", 400]
                ]
 
+menu_elem_kodok = []
+
+
+#FÜGGVÉNYEK
 def menu():
     
     subprocess.run("cls", shell=True)
@@ -22,57 +29,66 @@ def menu():
     for m in menu_elemek:
         print(f"{m[0]:4} {m[1]:25} {m[2]:>6} Ft")
 
-menu()
-valasz = int(input("\nMit szeretnél?: "))
-print(f"{'-' * 40}")
 
-jo_valasztas = False
-i = 0
-while i < len(menu_elemek) and menu_elemek[i][0] != valasz:
-    i += 1
 
-if i < len(menu_elemek):
-    jo_valasztas = True
 
-while not jo_valasztas:
+def main():
     menu()
     valasz = int(input("\nMit szeretnél?: "))
     print(f"{'-' * 40}")
-    
-    jo_valasztas = False
 
+    jo_valasztas = False
     i = 0
     while i < len(menu_elemek) and menu_elemek[i][0] != valasz:
         i += 1
-    
+
     if i < len(menu_elemek):
         jo_valasztas = True
 
-ar = menu_elemek[i][2]
+    while not jo_valasztas:
+        menu()
+        valasz = int(input("\nMit szeretnél?: "))
+        print(f"{'-' * 40}")
+        
+        jo_valasztas = False
 
-osszeg = 0
+        i = 0
+        while i < len(menu_elemek) and menu_elemek[i][0] != valasz:
+            i += 1
+        
+        if i < len(menu_elemek):
+            jo_valasztas = True
 
-while osszeg <= ar:
-    osszeg += int(input("Beobott összeg!: "))
+    ar = menu_elemek[i][2]
 
-print("Vedd el a választott terméket!")
+    osszeg = 0
 
-visszajaro = osszeg - ar
+    while osszeg <= ar:
+        osszeg += int(input("Beobott összeg!: "))
 
-cimletek = [1000, 500, 200, 100, 50]
+    print("Vedd el a választott terméket!")
 
-print(f"Visszajáró összege: {visszajaro} Ft")
+    visszajaro = osszeg - ar
 
-for c in cimletek:
-    db = visszajaro // c
-    visszajaro -= (c*db)
-    if db > 0:
-        print(f"{c} Ft {db} darab")
+    cimletek = [1000, 500, 200, 100, 50]
 
+    print(f"Visszajáró összege: {visszajaro} Ft")
 
+    for c in cimletek:
+        db = visszajaro // c
+        visszajaro -= (c*db)
+        if db > 0:
+            print(f"{c} Ft {db} darab")
 
+#main()
 
+print("csokiautomata: ", __name__)
+input()
 
+#main guard
+if __name__ == "__main__":
+    main()
+    #pass
 
 
 
